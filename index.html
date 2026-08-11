@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#6658e8">
+
+    <title>خطوتي | مساعدك الدراسي</title>
+
+    <style>
+        :root {
+            --primary: #6658e8;
+            --primary-dark: #5143d0;
+            --primary-soft: #f0eeff;
+            --text: #20233a;
+            --muted: #7d8197;
+            --background: #f7f7fc;
+            --card: #ffffff;
+            --border: #ececf4;
+            --success: #38b47a;
+            --warning: #f0a43c;
+            --danger: #e96565;
+            --shadow: 0 14px 40px rgba(43, 42, 90, 0.09);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: Arial, Tahoma, sans-serif;
+            background: var(--background);
+            color: var(--text);
+        }
+
+        button,
+        input,
+        textarea,
+        select {
+            font: inherit;
+        }
+
+        button {
+            border: 0;
+            cursor: pointer;
+        }
+
+        .app {
+            width: 100%;
+            max-width: 1100px;
+            min-height: 100vh;
+            margin: auto;
+            background: var(--background);
+        }
+
+        /* ---------- شاشة البداية ---------- */
+
+        .welcome-screen {
+            min-height: 100vh;
+            padding: 30px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background:
+                radial-gradient(circle at 10% 10%, #e9e6ff 0, transparent 28%),
+                radial-gradient(circle at 90% 90%, #e6f8f0 0, transparent 25%),
+                var(--background);
+        }
+
+        .welcome-box {
+            width: 100%;
+            max-width: 500px;
+            text-align: center;
+            animation: welcomeIn 0.7s ease;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 28px;
+            font-size: 22px;
+            font-weight: 800;
+        }
+
+        .brand-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--primary);
+            color: white;
+            font-size: 22px;
+            box-shadow: 0 10px 25px rgba(102, 88, 232, 0.25);
+        }
+
+        .welcome-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 32px;
+            padding: 35px 25px;
+            box-shadow: var(--shadow);
+        }
+
+        .welcome-emoji {
+            width: 75px;
+            height: 75px;
+            margin: 0 auto 20px;
+            border-radius: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--primary-soft);
+            font-size: 38px;
+        }
+
+        .welcome-card h1 {
+            font-size: 31px;
+            margin-bottom: 12px;
+        }
+
+        .welcome-card > p {
+            color: var(--muted);
+            line-height: 1.8;
+            font-size: 15px;
+            margin-bottom: 25px;
+        }
+
+        .start-button {
+            width: 100%;
+            padding: 17px;
+            border-radius: 17px;
+            background: var(--primary);
+            color: white;
+            font-weight: 800;
+            font-size: 16px;
+            transition: 0.2s ease;
+            box-shadow: 0 10px 25px rgba(102, 88, 232, 0.2);
+        }
+
+        .start-button:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .start-button:active {
+            transform: scale(0.98);
+        }
+
+        /* ---------- التطبيق ---------- */
+
+        .main-app {
+            display: none;
+            min-height: 100vh;
+        }
+
+        .main-app.active {
+            display: block;
+        }
+
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            height: 76px;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(247, 247, 252, 0.94);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .top-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+            font-size: 20px;
+        }
+
+        .top-brand .brand-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            font-size: 18px;
+        }
+
+        .profile-button {
+            width: 43px;
+            height: 43px;
+            border-radius: 50%;
+            background: var(--primary-soft);
+            color: var(--primary);
+            font-weight: 800;
+        }
+
+        .content {
+            padding: 28px 24px 100px;
+        }
+
+        .page {
+            display: none;
+            animation: pageIn 0.3s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .hero {
+            padding: 28px;
+            border-radius: 27px;
+            background: linear-gradient(135deg, #6658e8, #8074f4);
+            color: white;
+            box-shadow: 0 16px 35px rgba(102, 88, 232, 0.2);
+            margin-bottom: 22px;
+        }
+
+        .hero small {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .hero h1 {
+            font-size: 28px;
+            margin: 8px 0;
+        }
+
+        .hero p {
+            color: rgba(255, 255, 255, 0.88);
+            line-height: 1.7;
+        }
+
+        .progress-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 22px;
+            font-size: 13px;
+        }
+
+        .progress {
+            height: 8px;
+            margin-top: 8px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            overflow: hidden;
+        }
+
+        .progress span {
+            display: block;
+            width: 42%;
+            height: 100%;
+            border-radius: inherit;
+            background: white;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 25px 0 14px;
+        }
+
+        .section-title h2 {
+            font-size: 20px;
+        }
+
+        .section-title button {
+            background: transparent;
+            color: var(--primary);
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 13px;
+        }
+
+        .feature {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 21px;
+            padding: 19px;
+            text-align: right;
+            box-shadow: 0 6px 20px rgba(43, 42, 90, 0.04);
+            transition: 0.2s ease;
+        }
+
+        .feature:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        .feature-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--primary-soft);
+            font-size: 21px;
+            margin-bottom: 13px;
+        }
+
+        .feature strong {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 15px;
+        }
+
+        .feature span {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .task-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            padding: 18px;
+        }
+
+        .task {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 13px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .task:last-child {
+            border-bottom: 0;
+        }
+
+        .task-check {
+            width: 22px;
+            height: 22px;
+            border: 2px solid #cfd1df;
+            border-radius: 7px;
+            flex-shrink: 0;
+            background: white;
+        }
+
+        .task-info {
+            flex: 1;
+        }
+
+        .task-info strong {
+            display: block;
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+
+        .task-info span {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        /* ---------- الصفحات الداخلية ---------- */
+
+        .page-heading {
+            margin-bottom: 22px;
+        }
+
+        .page-heading h1 {
+            font-size: 28px;
+            margin-bottom: 7px;
+        }
+
+        .page-heading p {
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        .info-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+
+        .info-card h3 {
+            margin-bottom: 8px;
+        }
+
+        .info-card p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .input {
+            width: 100%;
+            padding: 14px;
+            margin-top: 10px;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            outline: none;
+            background: #fafaff;
+        }
+
+        .input:focus {
+            border-color: var(--primary);
+        }
+
+        .primary-button {
+            width: 100%;
+            margin-top: 14px;
+            padding: 15px;
+            border-radius: 15px;
+            background: var(--primary);
+            color: white;
+            font-weight: 800;
+        }
+
+        .schedule-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .schedule-item:last-child {
+            border-bottom: 0;
+        }
+
+        .time {
+            min-width: 65px;
+            color: var(--primary);
+            font-weight: 800;
+            font-size: 13px;
+        }
+
+        .schedule-item strong {
+            display: block;
+            margin-bottom: 4px;
+            font-size: 14px;
+        }
+
+        .schedule-item span {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 45px 20px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 23px;
+        }
+
+        .empty-state .emoji {
+            font-size: 45px;
+            margin-bottom: 12px;
+        }
+
+        .empty-state h2 {
+            margin-bottom: 8px;
+        }
+
+        .empty-state p {
+            color: var(--muted);
+            line-height: 1.7;
+            font-size: 14px;
+        }
+
+        /* ---------- التنقل ---------- */
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 30;
+            width: 100%;
+            max-width: 1100px;
+            padding: 10px 12px;
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 5px;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(14px);
+            border-top: 1px solid var(--border);
+        }
+
+        .nav-button {
+            padding: 8px 3px;
+            background: transparent;
+            color: var(--muted);
+            border-radius: 13px;
+            font-size: 11px;
+            transition: 0.2s ease;
+        }
+
+        .nav-button .nav-icon {
+            display: block;
+            font-size: 20px;
+            margin-bottom: 4px;
+        }
+
+        .nav-button.active {
+            background: var(--primary-soft);
+            color: var(--primary);
+            font-weight: 800;
+        }
+
+        /* ---------- حركة ---------- */
+
+        @keyframes welcomeIn {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pageIn {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ---------- الموبايل ---------- */
+
+        @media (max-width: 600px) {
+            .topbar {
+                padding: 0 16px;
+            }
+
+            .content {
+                padding: 20px 15px 95px;
+            }
+
+            .hero {
+                padding: 23px 20px;
+            }
+
+            .hero h1 {
+                font-size: 24px;
+            }
+
+            .feature-grid {
+                gap: 10px;
+            }
+
+            .feature {
+                padding: 15px;
+            }
+
+            .welcome-card {
+                padding: 30px 20px;
+            }
+        }
+
+        @media (min-width: 800px) {
+            .content {
+                padding: 35px 45px 110px;
+            }
+
+            .feature-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+
+            .bottom-nav {
+                border: 1px solid var(--border);
+                border-radius: 22px 22px 0 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- ================= شاشة البداية ================= -->
+
+    <section id="welcomeScreen" class="welcome-screen">
+
+        <div class="welcome-box">
+
+            <div class="brand">
+                <div class="brand-icon">✦</div>
+                <span>خطوتي</span>
+            </div>
+
+            <div class="welcome-card">
+
+                <div class="welcome-emoji">🚀</div>
+
+                <h1>يلا نبدأ؟</h1>
+
+                <p>
+                    قولي عايز تبدأ منين، وأنا معاك خطوة بخطوة
+                    عشان ترتب مذاكرتك ويومك وتوصل لهدفك.
+                </p>
+
+                <button id="startButton" class="start-button">
+                    ابدأ معايا ✨
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= التطبيق الرئيسي ================= -->
+
+    <section id="mainApp" class="main-app">
+
+        <header class="topbar">
+
+            <div class="top-brand">
+                <div class="brand-icon">✦</div>
+                <span>خطوتي</span>
+            </div>
+
+            <button class="profile-button" aria-label="الملف الشخصي">
+                ط
+            </button>
+
+        </header>
+
+
+        <main class="content">
+
+            <!-- الرئيسية -->
+
+            <section id="homePage" class="page active">
+
+                <div class="hero">
+
+                    <small>صباح الخير 👋</small>
+
+                    <h1>يلا ننجز خطوة جديدة!</h1>
+
+                    <p>
+                        مش لازم تعمل كل حاجة مرة واحدة.
+                        خلينا نبدأ بخطوة صغيرة النهارده.
+                    </p>
+
+                    <div class="progress-row">
+                        <span>إنجاز اليوم</span>
+                        <strong>42%</strong>
+                    </div>
+
+                    <div class="progress">
+                        <span></span>
+                    </div>
+
+                </div>
+
+
+                <div class="section-title">
+                    <h2>إيه اللي محتاجه؟</h2>
+                </div>
+
+                <div class="feature-grid">
+
+                    <button class="feature" data-page="schedulePage">
+                        <div class="feature-icon">🗓️</div>
+                        <strong>نظم يومي</strong>
+                        <span>اعمل جدول يناسب وقتك</span>
+                    </button>
+
+                    <button class="feature" data-page="lessonsPage">
+                        <div class="feature-icon">📚</div>
+                        <strong>ذاكر درس</strong>
+                        <span>لخص الدرس ونظمه</span>
+                    </button>
+
+                    <button class="feature" data-page="quizPage">
+                        <div class="feature-icon">🧠</div>
+                        <strong>اختبرني</strong>
+                        <span>اعمل اختبار وشوف مستواك</span>
+                    </button>
+
+                    <button class="feature" data-page="examPage">
+                        <div class="feature-icon">🎯</div>
+                        <strong>امتحان قريب</strong>
+                        <span>اعمل خطة للمراجعة</span>
+                    </button>
+
+                </div>
+
+
+                <div class="section-title">
+                    <h2>مهامك اليوم</h2>
+                    <button data-page="schedulePage">عرض الجدول</button>
+                </div>
+
+                <div class="task-card">
+
+                    <div class="task">
+                        <div class="task-check"></div>
+
+                        <div class="task-info">
+                            <strong>مراجعة درس الرياضيات</strong>
+                            <span>05:00 مساءً · 45 دقيقة</span>
+                        </div>
+                    </div>
+
+                    <div class="task">
+                        <div class="task-check"></div>
+
+                        <div class="task-info">
+                            <strong>حل 10 أسئلة</strong>
+                            <span>06:00 مساءً · 25 دقيقة</span>
+                        </div>
+                    </div>
+
+                    <div class="task">
+                        <div class="task-check"></div>
+
+                        <div class="task-info">
+                            <strong>مراجعة سريعة</strong>
+                            <span>08:00 مساءً · 20 دقيقة</span>
+                        </div>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- الجدول -->
+
+            <section id="schedulePage" class="page">
+
+                <div class="page-heading">
+                    <h1>🗓️ جدولك</h1>
+                    <p>رتب يومك بطريقة مريحة ومن غير ضغط.</p>
+                </div>
+
+                <div class="info-card">
+
+                    <h3>اليوم الدراسي</h3>
+
+                    <div class="schedule-item">
+                        <div class="time">08:00</div>
+                        <div>
+                            <strong>المدرسة / الجامعة</strong>
+                            <span>وقت الدراسة</span>
+                        </div>
+                    </div>
+
+                    <div class="schedule-item">
+                        <div class="time">03:30</div>
+                        <div>
+                            <strong>راحة وغداء</strong>
+                            <span>استراحة</span>
+                        </div>
+                    </div>
+
+                    <div class="schedule-item">
+                        <div class="time">05:00</div>
+                        <div>
+                            <strong>رياضيات</strong>
+                            <span>45 دقيقة</span>
+                        </div>
+                    </div>
+
+                    <div class="schedule-item">
+                        <div class="time">06:00</div>
+                        <div>
+                            <strong>حل أسئلة</strong>
+                            <span>25 دقيقة</span>
+                        </div>
+                    </div>
+
+                    <div class="schedule-item">
+                        <div class="time">08:00</div>
+                        <div>
+                            <strong>مراجعة</strong>
+                            <span>20 دقيقة</span>
+                        </div>
+                    </div>
+
+                </div>
+
+                <button class="primary-button">
+                    + أضف مهمة
+                </button>
+
+            </section>
+
+
+            <!-- الدروس -->
+
+            <section id="lessonsPage" class="page">
+
+                <div class="page-heading">
+                    <h1>📚 ذاكر درس</h1>
+                    <p>
+                        هنساعدك تحول الدرس لمراجعة سهلة وأسئلة مفيدة.
+                    </p>
+                </div>
+
+                <div class="info-card">
+
+                    <h3>اسم الدرس</h3>
+
+                    <input
+                        id="lessonInput"
+                        class="input"
+                        type="text"
+                        placeholder="مثال: قوانين الحركة"
+                    >
+
+                    <button id="lessonButton" class="primary-button">
+                        ابدأ تجهيز الدرس ✨
+                    </button>
+
+                </div>
+
+                <div id="lessonResult" class="info-card" style="display:none;">
+                    <h3>خطوتك القادمة</h3>
+                    <p id="lessonResultText"></p>
+                </div>
+
+            </section>
+
+
+            <!-- الاختبارات -->
+
+            <section id="quizPage" class="page">
+
+                <div class="page-heading">
+                    <h1>🧠 اختبر نفسك</h1>
+                    <p>
+                        الاختبار الحقيقي هنربطه لاحقًا بالدروس والذكاء الاصطناعي.
+                    </p>
+                </div>
+
+                <div class="empty-state">
+
+                    <div class="emoji">🧠</div>
+
+                    <h2>جاهز تختبر نفسك؟</h2>
+
+                    <p>
+                        في المرحلة القادمة هنخلي التطبيق ينشئ
+                        أسئلة تلقائيًا من الدرس ويحسب نتيجتك.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- الامتحان -->
+
+            <section id="examPage" class="page">
+
+                <div class="page-heading">
+                    <h1>🎯 عندك امتحان؟</h1>
+                    <p>
+                        هنقسم وقتك ونجهز خطة مراجعة مناسبة.
+                    </p>
+                </div>
+
+                <div class="info-card">
+
+                    <h3>اكتب اسم الامتحان</h3>
+
+                    <input
+                        id="examInput"
+                        class="input"
+                        type="text"
+                        placeholder="مثال: امتحان الرياضيات"
+                    >
+
+                    <button id="examButton" class="primary-button">
+                        جهز خطتي 🎯
+                    </button>
+
+                </div>
+
+                <div id="examResult" class="info-card" style="display:none;">
+                    <h3>خطة البداية</h3>
+                    <p id="examResultText"></p>
+                </div>
+
+            </section>
+
+
+            <!-- الملف الشخصي -->
+
+            <section id="profilePage" class="page">
+
+                <div class="page-heading">
+                    <h1>👤 ملفي</h1>
+                    <p>هنا هنضيف بيانات الطالب وإعداداته.</p>
+                </div>
+
+                <div class="info-card">
+
+                    <h3>بياناتك</h3>
+
+                    <input
+                        class="input"
+                        type="text"
+                        placeholder="اسمك"
+                    >
+
+                    <input
+                        class="input"
+                        type="text"
+                        placeholder="المرحلة الدراسية"
+                    >
+
+                    <button class="primary-button">
+                        حفظ البيانات
+                    </button>
+
+                </div>
+
+            </section>
+
+        </main>
+
+
+        <!-- شريط التنقل -->
+
+        <nav class="bottom-nav">
+
+            <button class="nav-button active" data-page="homePage">
+                <span class="nav-icon">🏠</span>
+                الرئيسية
+            </button>
+
+            <button class="nav-button" data-page="schedulePage">
+                <span class="nav-icon">🗓️</span>
+                الجدول
+            </button>
+
+            <button class="nav-button" data-page="lessonsPage">
+                <span class="nav-icon">📚</span>
+                الدروس
+            </button>
+
+            <button class="nav-button" data-page="quizPage">
+                <span class="nav-icon">🧠</span>
+                الاختبارات
+            </button>
+
+            <button class="nav-button" data-page="profilePage">
+                <span class="nav-icon">👤</span>
+                حسابي
+            </button>
+
+        </nav>
+
+    </section>
+
+</div>
+
+
+<script>
+    "use strict";
+
+    const welcomeScreen = document.getElementById("welcomeScreen");
+    const mainApp = document.getElementById("mainApp");
+    const startButton = document.getElementById("startButton");
+
+    const pages = document.querySelectorAll(".page");
+    const navigationButtons = document.querySelectorAll(".nav-button");
+    const pageButtons = document.querySelectorAll("[data-page]");
+
+    function showPage(pageId) {
+        pages.forEach(function(page) {
+            page.classList.remove("active");
+        });
+
+        const selectedPage = document.getElementById(pageId);
+
+        if (selectedPage) {
+            selectedPage.classList.add("active");
+        }
+
+        navigationButtons.forEach(function(button) {
+            button.classList.remove("active");
+
+            if (button.dataset.page === pageId) {
+                button.classList.add("active");
+            }
+        });
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+    }
+
+    startButton.addEventListener("click", function() {
+        welcomeScreen.style.display = "none";
+        mainApp.classList.add("active");
+        showPage("homePage");
+    });
+
+    pageButtons.forEach(function(button) {
+        button.addEventListener("click", function() {
+            const pageId = button.dataset.page;
+
+            if (pageId) {
+                showPage(pageId);
+            }
+        });
+    });
+
+    const lessonButton = document.getElementById("lessonButton");
+    const lessonInput = document.getElementById("lessonInput");
+    const lessonResult = document.getElementById("lessonResult");
+    const lessonResultText = document.getElementById("lessonResultText");
+
+    lessonButton.addEventListener("click", function() {
+        const lessonName = lessonInput.value.trim();
+
+        if (lessonName === "") {
+            lessonResult.style.display = "block";
+            lessonResultText.textContent =
+                "اكتب اسم الدرس الأول، وبعدها هنكمل معاك خطوة بخطوة.";
+            return;
+        }
+
+        lessonResult.style.display = "block";
+        lessonResultText.textContent =
+            "تمام! سجلنا درس «" +
+            lessonName +
+            "». في المرحلة القادمة هنضيف التلخيص والأسئلة تلقائيًا.";
+    });
+
+    const examButton = document.getElementById("examButton");
+    const examInput = document.getElementById("examInput");
+    const examResult = document.getElementById("examResult");
+    const examResultText = document.getElementById("examResultText");
+
+    examButton.addEventListener("click", function() {
+        const examName = examInput.value.trim();
+
+        if (examName === "") {
+            examResult.style.display = "block";
+            examResultText.textContent =
+                "اكتب اسم الامتحان الأول عشان نبدأ تجهيز الخطة.";
+            return;
+        }
+
+        examResult.style.display = "block";
+        examResultText.textContent =
+            "تمام! هنجهز خطة مراجعة لـ«" +
+            examName +
+            "» في المرحلة القادمة.";
+    });
+</script>
+
+</body>
+                                             </html>
